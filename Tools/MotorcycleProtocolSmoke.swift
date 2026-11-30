@@ -21,7 +21,12 @@ final class ThinkerRideBLE {
 }
 @main struct MotorcycleProtocolTests {
     static func main() throws {
-        try expect(MotorcycleProfile.allCases.count == 15, "profile list")
+        try expect(MotorcycleProfile.allCases.count == 18, "profile list")
+        try expect(MotorcycleProfile.yadea5.transport == .erya && MotorcycleProfile.yadea6.transport == .erya && MotorcycleProfile.yadea7.transport == .erya, "Yadea profiles use Erya transport")
+        try expect(MotorcycleProfile.yadea5.defaultAddress == "192.168.7.1" && MotorcycleProfile.yadea7.defaultAddress == "192.168.7.1", "Yadea default instrument address")
+        try expect(MotorcycleProfile.yadea5.width == 800 && MotorcycleProfile.yadea5.height == 480, "Yadea 5 inch size")
+        try expect(MotorcycleProfile.yadea6.width == 1024 && MotorcycleProfile.yadea6.height == 600, "Yadea 6 inch size")
+        try expect(MotorcycleProfile.yadea7.width == 1024 && MotorcycleProfile.yadea7.height == 448, "Yadea 7 inch size")
         try expect(MotorcycleProfile.kove625X.transport == .yunmo && MotorcycleProfile.kove450Rally.transport == .thinkerRide, "KOVE transports isolated")
         try expect(MotorcycleProfile.kove450Rally.byteCatBLE && !MotorcycleProfile.kove800X.byteCatBLE, "BLE dialect per model")
         try expect(MotorcycleProfile.benelliTRK.pxcProfile.discoversEasyConn, "new EasyConn discovery gated")
